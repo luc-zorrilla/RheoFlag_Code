@@ -87,7 +87,6 @@ def plot_model_distance_comparison(
         title = f"Distance vs {int_param_name}"
     
     fig.update_layout(
-        title=title,
         xaxis_title=int_param_name,
         yaxis_title=y_label,
         template='plotly_white',
@@ -188,7 +187,6 @@ def plot_model_distance_multi_external(
         title = f"Distance vs {int_param_name} (Multiple External Parameters)"
     
     fig.update_layout(
-        title=title,
         xaxis_title=int_param_name,
         yaxis_title=y_label,
         template='plotly_white',
@@ -334,7 +332,6 @@ def plot_output_trajectory_subplots_int_param(
         title = f"Phase-Space Trajectories by {int_param_name} (color-coded by {ext_param_name})"
     
     fig.update_layout(
-        title=title,
         hovermode='closest',
         legend=dict(title=ext_param_name),
         height=400,
@@ -470,7 +467,6 @@ def plot_output_trajectory_subplots_ext_param(
         title = f"Phase-Space Trajectories by {ext_param_name} (color-coded by {int_param_name})"
     
     fig.update_layout(
-        title=title,
         hovermode='closest',
         legend=dict(title=int_param_name),
         height=400,
@@ -575,7 +571,6 @@ def plot_final_output_vs_ext_param_color_int_param(
         title = f"{y_label} vs {ext_param_name} (color-coded by {int_param_name})"
     
     fig.update_layout(
-        title=title,
         hovermode='closest',
         legend=dict(title=int_param_name)
     )
@@ -889,10 +884,6 @@ def plot_sigma_vs_ext_param(workflow_output, int_params, ext_param_name, metric=
         y_logscale = True
     
     fig.update_layout(
-        title=dict(
-            text=f'{title_suffix} vs {ext_param_name}',
-            font=dict(size=16, color='black')
-        ),
         xaxis=dict(
             title=dict(text=f'{ext_param_name}', font=dict(size=12)),
             type='log' if x_logscale else 'linear',
@@ -1243,10 +1234,6 @@ def plot_sigma_vs_ext_param_vec_size(workflow_outputs, int_params, ext_param_nam
         y_logscale = True
     
     fig.update_layout(
-        title=dict(
-            text=f'{title_suffix} vs {ext_param_name} Vector Size (All Samples)',
-            font=dict(size=16, color='black')
-        ),
         xaxis=dict(
             title=dict(text=f'Size of {ext_param_name} vector (number of points)', font=dict(size=12)),
             gridwidth=1,
@@ -1535,7 +1522,7 @@ def plot_fig_S1(
 
     # Update fig_S1_b axes
     fig_S1_b.update_xaxes(
-        title_text="Grid Spacing (1/N)",
+        title_text=r"$1/N$",
         type="log",
         showgrid=True,
         gridwidth=1,
@@ -1784,7 +1771,6 @@ def plot_fig_1(
     fig_1_a.update_yaxes(title_text=f"{y_label}/N")
     
     fig_1_a.update_layout(
-        title="",
         hovermode='closest',
         height=800,
         width=1400,
@@ -2087,7 +2073,7 @@ def plot_fig_3(
     int_param_name='tau_b',
     ext_param_name='w0',
     sim_param_name='T_eval',
-    x_label=r"$w_0$",
+    x_label=r"$\omega_0$",
     y_label_a=r"$\frac{|y_{\max}|}{\max_{\tau_b} |y_{\max}|}$",
     y_label_b=r"$\tau_{b,\mathrm{inf}}$",
     x_label_b=r"$\tau_{b,\mathrm{sim}}$",
@@ -2672,7 +2658,7 @@ def plot_fig_S4(
             cmin=0,
             cmax=1,
             showscale=True,
-            colorbar=_log_colorbar(ext_lo, ext_hi, ext_param_name),
+            colorbar=_log_colorbar(ext_lo, ext_hi, r"$A$"),
         ),
         customdata=all_ext,
         showlegend=False,
@@ -2740,11 +2726,7 @@ def plot_fig_S4(
                     X_3N = X3N(output_array)
                     N = X_3N.shape[0] // 3
                     final_y = X_3N[N:int(2*N)][-1, 0]
-
-                    if 'Beta' in int_param_name:
-                        final_x = ext_param_val / int_param_val
-                    else:  # Sp4 or other
-                        final_x = ext_param_val * int_param_val
+                    final_x = ext_param_val * int_param_val
 
                     x_vals.append(final_x)
                     y_vals.append(final_y)
@@ -2777,7 +2759,7 @@ def plot_fig_S4(
             cmin=0,
             cmax=1,
             showscale=True,
-            colorbar=_log_colorbar(int_lo, int_hi, int_param_name),
+            colorbar=_log_colorbar(int_lo, int_hi, r"Sp^4"),
         ),
         customdata=all_int,
         showlegend=False,
@@ -2835,7 +2817,7 @@ def plot_fig_S4(
 
     _style_axes(
         fig_b,
-        x_title=f'${ext_param_name}$',
+        x_title=r'$A \times Sp^4$',
         y_title=r'$|y_{\mathrm{tip}}|$',
         x_log=True,
         y_log=True,
@@ -2994,7 +2976,7 @@ def plot_fig_S5(
             cmin=0,
             cmax=1,
             showscale=True,
-            colorbar=_log_colorbar(ext_lo, ext_hi, ext_param_name),
+            colorbar=_log_colorbar(ext_lo, ext_hi, r"$\omega_0$"),
         ),
         showlegend=False,
         hoverinfo='skip',
@@ -3097,7 +3079,7 @@ def plot_fig_S5(
             cmin=0,
             cmax=1,
             showscale=True,
-            colorbar=_log_colorbar(int_lo, int_hi, r'\beta'),
+            colorbar=_log_colorbar(int_lo, int_hi, r"$\beta$"),
         ),
         showlegend=False,
         hoverinfo='skip',
@@ -3445,7 +3427,7 @@ def plot_fig_6(
     LBL_S = r"Shear<br>($\tau_s={:g}$)".format(tau_s_gt)
     LBL_C = r"Combined<br>($(\tau_b, \tau_s)=({:g}, {:g})$)".format(tau_b_gt, tau_s_gt)
 
-    X_TITLE = r"$w_0$"
+    X_TITLE = r"$\omega_0$"
 
     results_1 = workflow_output_1['results_summary']
     results_2 = workflow_output_2['results_summary']
@@ -3498,405 +3480,404 @@ def plot_fig_6(
 
     return fig_a, fig_b
 
+def plot_fig_S6a(
+    workflow_output,
+    int_param_name,
+    ext_param_name="w0",
+    metric="std",
+) -> go.Figure:
+    """Plot error metrics against the scaled external parameter.
 
-def plot_fig_S6a(workflow_output, int_param_name, ext_param_name='w0', metric='std') -> go.Figure:
+    Line and marker colors encode the internal parameter on a logarithmic
+    color scale, with a matching colorbar.
     """
-    Plot normalized standard error or relative error vs scaled external parameter.
-    Directly plots results for a single internal parameter with multiple values,
-    scaling the x-axis by the internal parameter value.
-    
-    Parameters:
-    -----------
-    workflow_output : dict
-        Output from workflow_elastic_viscous_general
-    int_param_name : str
-        Internal parameter name (e.g., 'tau_b', 'tau_s')
-    ext_param_name : str
-        External parameter name (e.g., 'w0', 'A')
-    metric : str
-        Metric to plot ('std' for normalized standard error, 'rel_error' for relative error)
-    
-    Returns:
-    --------
-    go.Figure
-        Plotly figure object
-    """
-    
-    results_summary = workflow_output['results_summary']
-    ext_param_ranges = workflow_output['ext_param_ranges']
-    int_param_ranges = workflow_output['int_param_ranges']
-    
-    ext_param_vec = ext_param_ranges[ext_param_name]
-    int_param_vec = int_param_ranges[int_param_name]
-    
-    # Define metric key based on requested metric
-    if metric == 'std':
-        metric_key = f'{int_param_name}_sigma'
-        y_label = 'Normalized Sigma (Std. Error / Internal Parameter)'
-        title_suffix = 'Normalized Standard Error'
-    elif metric == 'rel_error':
-        metric_key = f'{int_param_name}_rel_error'
-        y_label = 'Relative Error'
-        title_suffix = 'Relative Error'
+    results_summary = workflow_output["results_summary"]
+    ext_param_vec = workflow_output["ext_param_ranges"][ext_param_name]
+    int_param_ranges = workflow_output["int_param_ranges"]
+    int_param_vec = np.asarray(
+        int_param_ranges[int_param_name], dtype=float
+    )
+
+    if np.any(int_param_vec <= 0):
+        raise ValueError(
+            f"{int_param_name} values must be positive for a logarithmic color scale."
+        )
+
+    if metric == "std":
+        metric_key = f"{int_param_name}_sigma"
+        y_label = r"$\sigma(\tau^b_{\mathrm{inf}})/\tau^b$"
+        title_suffix = "Normalized standard error"
+    elif metric == "rel_error":
+        metric_key = f"{int_param_name}_rel_error"
+        y_label = r"$|\tau^b_{\mathrm{inf}}-\tau^b|/\tau^b$"
+        title_suffix = "Relative error"
     else:
-        raise ValueError(f"Unknown metric: {metric}")
-    
-    def parse_task_key(task_key, int_param_ranges):
-        """Parse task key to get internal and external parameter indices."""
-        parts = task_key.split('_')
+        raise ValueError(f"Unknown metric: {metric!r}. Use 'std' or 'rel_error'.")
+
+    int_param_names = list(int_param_ranges.keys())
+    int_param_counts = [len(int_param_ranges[name]) for name in int_param_names]
+    data_by_param = {float(value): {"x": [], "y": []} for value in int_param_vec}
+
+    int_param_latex_name = r"$\tau^b"
+    ext_param_latex_name = r"\omega_0$"
+    scaled_x_label = int_param_latex_name + r"\times" + ext_param_latex_name
+
+    for result in results_summary:
+        parts = result["task_key"].split("_")
         int_idx = int(parts[1])
         ext_idx = int(parts[3])
-        
-        int_param_names = list(int_param_ranges.keys())
-        int_param_counts = [len(int_param_ranges[name]) for name in int_param_names]
-        
+
         multi_idx = np.unravel_index(int_idx, tuple(int_param_counts))
-        
-        idx_mapping = {name: multi_idx[i] for i, name in enumerate(int_param_names)}
-        return idx_mapping, ext_idx
-    
-    def normalize_metric(metric_val, ground_truth_val):
-        """Normalize metric by ground truth value."""
-        if metric_val is None or not np.isfinite(metric_val):
-            return None
-        
-        if isinstance(ground_truth_val, (list, np.ndarray)):
-            gt_val = float(ground_truth_val[0]) if len(ground_truth_val) > 0 else None
-        else:
-            gt_val = float(ground_truth_val)
-        
-        if gt_val is not None and gt_val != 0:
-            return metric_val / abs(gt_val)
-        return None
-    
-    def format_value(val):
-        """Format value for display."""
-        if isinstance(val, (int, float)):
-            if val >= 1e3 or (val < 1e-2 and val > 0):
-                return f'{val:.1e}'
-            else:
-                return f'{val}'
-        return str(val)
-    
-    # Color palette for different parameter values
-    num_params = len(int_param_vec)
-    if num_params <= 10:
-        color_palette = px.colors.qualitative.Light24[:num_params]
-    else:
-        color_palette = px.colors.qualitative.Light24
-    
-    # Organize data by internal parameter value
-    data_by_param = {}
-    
-    for result in results_summary:
-        task_key = result['task_key']
-        idx_mapping, ext_idx = parse_task_key(task_key, int_param_ranges)
-        
-        # Get the internal parameter value for this result
-        param_idx = idx_mapping[int_param_name]
-        param_val = int_param_vec[param_idx]
-        
-        # Get the metric value
+        idx_mapping = {
+            name: multi_idx[i] for i, name in enumerate(int_param_names)
+        }
+
+        param_val = float(int_param_vec[idx_mapping[int_param_name]])
         value = result.get(metric_key)
-        
-        if value is not None:
-            if isinstance(value, (list, np.ndarray)):
-                metric_val = float(value[0]) if len(value) > 0 else None
-            else:
-                metric_val = float(value)
-            
-            # Normalize if it's standard error metric
-            if metric == 'std' and metric_val is not None:
-                metric_val = normalize_metric(metric_val, param_val)
-            
-            if metric_val is not None and np.isfinite(metric_val):
-                ext_param_val = ext_param_vec[ext_idx]
-                
-                # Scale x-axis by internal parameter value
-                scaled_x = ext_param_val * param_val
-                
-                if param_val not in data_by_param:
-                    data_by_param[param_val] = {
-                        'x': [],
-                        'y': [],
-                        'color': color_palette[param_idx % len(color_palette)],
-                        'label': f'{int_param_name} = {format_value(param_val)}'
-                    }
-                
-                data_by_param[param_val]['x'].append(scaled_x)
-                data_by_param[param_val]['y'].append(metric_val)
-    
-    # Sort by parameter value for consistent plotting order
-    sorted_params = sorted(data_by_param.keys())
-    
+        if value is None:
+            continue
+
+        if isinstance(value, (list, np.ndarray)):
+            if len(value) == 0:
+                continue
+            metric_val = float(value[0])
+        else:
+            metric_val = float(value)
+
+        if not np.isfinite(metric_val):
+            continue
+
+        if metric == "std":
+            metric_val /= abs(param_val)
+
+        if not np.isfinite(metric_val) or metric_val <= 0:
+            continue
+
+        scaled_x = float(ext_param_vec[ext_idx]) * param_val
+        if np.isfinite(scaled_x) and scaled_x > 0:
+            data_by_param[param_val]["x"].append(scaled_x)
+            data_by_param[param_val]["y"].append(metric_val)
+
+    # Normalize log10(parameter) to [0, 1] for consistent colors and colorbar.
+    log_values = np.log10(int_param_vec)
+    log_min, log_max = float(log_values.min()), float(log_values.max())
+    if log_min == log_max:
+        log_min -= 0.5
+        log_max += 0.5
+
+    colorscale = "Viridis"
+    colorbar_ticks = np.unique(log_values)
+    colorbar_ticktext = [
+        f"{value:g}" for value in int_param_vec[np.argsort(log_values)]
+    ]
+
     fig = go.Figure()
-    
-    for param_val in sorted_params:
+
+    for param_val in sorted(data_by_param):
         data = data_by_param[param_val]
-        
-        fig.add_trace(go.Scatter(
-            x=data['x'],
-            y=data['y'],
-            mode='markers+lines',
-            name=data['label'],
+        if not data["x"]:
+            continue
+
+        order = np.argsort(data["x"])
+        x = np.asarray(data["x"])[order]
+        y = np.asarray(data["y"])[order]
+
+        log_param = np.log10(param_val)
+        color_position = (log_param - log_min) / (log_max - log_min)
+        trace_color = px.colors.sample_colorscale(
+            colorscale, [color_position]
+        )[0]
+
+        fig.add_trace(
+            go.Scatter(
+                x=x,
+                y=y,
+                mode="lines+markers",
+                showlegend=False,
+                line=dict(color=trace_color, width=2),
+                marker=dict(
+                    size=8,
+                    color=trace_color,
+                    line=dict(color="white", width=0.8),
+                ),
+                customdata=np.full((len(x), 1), param_val),
+                hovertemplate=(
+                    f"<b>{int_param_name} = %{{customdata[0]:.4g}}</b><br>"
+                    f"{int_param_name} × {ext_param_name}: %{{x:.4e}}<br>"
+                    f"{y_label}: %{{y:.4e}}"
+                    "<extra></extra>"
+                ),
+            )
+        )
+
+    # Colorbar-only trace. The visible traces use the same colorscale mapping.
+    fig.add_trace(
+        go.Scatter(
+            x=[None],
+            y=[None],
+            mode="markers",
+            showlegend=False,
+            hoverinfo="skip",
             marker=dict(
-                size=8,
-                color=data['color'],
-                opacity=0.7,
-                line=dict(color='black', width=0.5)
+                color=[log_min, log_max],
+                cmin=log_min,
+                cmax=log_max,
+                colorscale=colorscale,
+                showscale=True,
+                colorbar=dict(
+                    title=r"$\tau^b$",
+                    tickmode="array",
+                    tickvals=colorbar_ticks,
+                    ticktext=colorbar_ticktext,
+                    ticks="outside",
+                    thickness=18,
+                    len=0.8,
+                    outlinewidth=0.8,
+                ),
             ),
-            line=dict(color=data['color'], width=2),
-            hovertemplate=f'<b>{data["label"]}</b><br>' + 
-                         f'{int_param_name} * {ext_param_name}: %{{x:.4e}}<br>' +
-                        f'Metric: %{{y:.4e}}<extra></extra>'
-        ))
-    
-    # Determine if log scale is appropriate
-    x_logscale = True  # Scale is typically log for w0*tau_b or similar
-    y_logscale = True  # Standard error and relative error typically plotted on log scale
-    
-    fig.update_layout(
-        title=dict(
-            text=f'{title_suffix} vs {int_param_name} * {ext_param_name}',
-            font=dict(size=16, color='black')
-        ),
-        xaxis=dict(
-            title=dict(text=f'{int_param_name} × {ext_param_name}', font=dict(size=12)),
-            type='log' if x_logscale else 'linear',
-            gridwidth=1,
-            gridcolor='rgba(128, 128, 128, 0.2)',
-            showgrid=True
-        ),
-        yaxis=dict(
-            title=dict(text=y_label, font=dict(size=12)),
-            type='log' if y_logscale else 'linear',
-            gridwidth=1,
-            gridcolor='rgba(128, 128, 128, 0.2)',
-            showgrid=True
-        ),
-        hovermode='closest',
-        template='plotly_white',
-        width=1000,
-        height=600,
-        font=dict(size=11),
-        legend=dict(
-            x=0.98, y=0.98,
-            xanchor='right', yanchor='top',
-            bgcolor='rgba(255, 255, 255, 0.8)',
-            bordercolor='black',
-            borderwidth=1
         )
     )
-    
+
+    fig.update_layout(
+        template="plotly_white",
+        xaxis=dict(
+            title=scaled_x_label,
+            type="log",
+            showgrid=True,
+            gridcolor="rgba(0, 0, 0, 0.12)",
+            ticks="outside",
+            showline=True,
+            linecolor="black",
+            mirror=True,
+            minor=dict(showgrid=True, gridcolor="rgba(0, 0, 0, 0.05)"),
+        ),
+        yaxis=dict(
+            title=dict(text=y_label),
+            type="log",
+            showgrid=True,
+            gridcolor="rgba(0, 0, 0, 0.12)",
+            ticks="outside",
+            showline=True,
+            linecolor="black",
+            mirror=True,
+            minor=dict(showgrid=True, gridcolor="rgba(0, 0, 0, 0.05)"),
+        ),
+        margin=dict(l=85, r=120, t=85, b=75),
+        width=900,
+        height=560,
+        font=dict(family="Arial, sans-serif", size=13, color="black"),
+        hovermode="closest",
+    )
+
     return fig
 
-def plot_fig_S6b(workflow_output, int_param_name, ext_param_name, metric='std'):
+def plot_fig_S6b(
+    workflow_output,
+    int_param_name,
+    ext_param_name,
+    metric="std",
+):
+    """Plot error metrics against the external parameter scaled by the
+    internal parameter. Line and marker colors encode the internal
+    parameter on a logarithmic color scale.
     """
-    Plot parameter sweep with x-axis scaled by internal parameter value.
-    
-    Parameters
-    ----------
-    workflow_output : dict
-        Output from workflow_elastic_viscous_general containing results_summary,
-        ext_param_ranges, and int_param_ranges.
-    int_param_name : str
-        Name of the internal parameter to sweep (e.g., 'tau_s', 'tau_b').
-    ext_param_name : str
-        Name of the external parameter (e.g., 'w0', 'A', 'omega').
-    metric : str, default='std'
-        Metric to plot: 'std' for normalized standard error or 'rel_error' for 
-        signed relative error.
-    
-    Returns
-    -------
-    fig : plotly.graph_objects.Figure
-        Plotly figure with scaled x-axis.
-    """
-    results_summary = workflow_output['results_summary']
-    ext_param_ranges = workflow_output['ext_param_ranges']
-    int_param_ranges = workflow_output['int_param_ranges']
-    
+    results_summary = workflow_output["results_summary"]
+    ext_param_ranges = workflow_output["ext_param_ranges"]
+    int_param_ranges = workflow_output["int_param_ranges"]
+
     ext_param_vec = ext_param_ranges[ext_param_name]
-    int_param_vec = int_param_ranges[int_param_name]
-    
-    # Validate metric
-    if metric not in ['std', 'rel_error']:
-        raise ValueError(f"Unknown metric: {metric}. Use 'std' or 'rel_error'.")
-    
-    # Define metric key
-    metric_key = f'{int_param_name}_sigma' if metric == 'std' else f'{int_param_name}_rel_error'
-    
-    def parse_task_key(task_key, int_param_ranges):
-        """Parse task key to extract internal and external indices."""
-        parts = task_key.split('_')
+    int_param_vec = np.asarray(int_param_ranges[int_param_name], dtype=float)
+
+    if np.any(int_param_vec <= 0):
+        raise ValueError(
+            f"{int_param_name} values must be positive for a logarithmic color scale."
+        )
+
+    if metric == "std":
+        metric_key = f"{int_param_name}_sigma"
+        y_label = r"$\sigma(\tau^s_{\mathrm{inf}})/\tau^s$"
+        title_suffix = "Normalized standard error"
+    elif metric == "rel_error":
+        metric_key = f"{int_param_name}_rel_error"
+        y_label = r"$|\tau^s_{\mathrm{inf}}-\tau^s|/\tau^s$"
+        title_suffix = "Absolute relative error"
+    else:
+        raise ValueError(f"Unknown metric: {metric!r}. Use 'std' or 'rel_error'.")
+
+    int_param_names = list(int_param_ranges.keys())
+    int_param_counts = [len(int_param_ranges[name]) for name in int_param_names]
+    data_by_int_param = {
+        float(value): {"scaled_x": [], "metric": [], "ext_param": []}
+        for value in int_param_vec
+    }
+
+    for result in results_summary:
+        parts = result["task_key"].split("_")
         int_idx = int(parts[1])
         ext_idx = int(parts[3])
-        
-        int_param_names = list(int_param_ranges.keys())
-        int_param_counts = [len(int_param_ranges[name]) for name in int_param_names]
-        
+
         multi_idx = np.unravel_index(int_idx, tuple(int_param_counts))
-        
-        idx_mapping = {name: multi_idx[i] for i, name in enumerate(int_param_names)}
-        return idx_mapping, ext_idx
-    
-    def normalize_metric(metric_val, ground_truth_val):
-        """Normalize metric by ground truth value."""
-        if metric_val is None or not np.isfinite(metric_val):
-            return None
-        
-        if isinstance(ground_truth_val, (list, np.ndarray)):
-            gt_val = float(ground_truth_val[0]) if len(ground_truth_val) > 0 else None
-        else:
-            gt_val = float(ground_truth_val)
-        
-        if gt_val is not None and gt_val != 0:
-            return metric_val / abs(gt_val)
-        return None
-    
-    # Organize data by internal parameter value
-    data_by_int_param = {}
-    
-    for result in results_summary:
-        task_key = result['task_key']
-        idx_mapping, ext_idx = parse_task_key(task_key, int_param_ranges)
-        
-        # Get internal parameter value
-        int_param_idx = idx_mapping[int_param_name]
-        int_param_val = int_param_vec[int_param_idx]
-        
-        # Get metric value
+        idx_mapping = {
+            name: multi_idx[i] for i, name in enumerate(int_param_names)
+        }
+
+        int_param_val = float(int_param_vec[idx_mapping[int_param_name]])
         value = result.get(metric_key)
-        
-        if value is not None:
-            if isinstance(value, (list, np.ndarray)):
-                metric_val = float(value[0]) if len(value) > 0 else None
-            else:
-                metric_val = float(value)
-            
-            # Normalize if std metric
-            if metric == 'std' and metric_val is not None:
-                metric_val = normalize_metric(metric_val, int_param_val)
-            
-            if metric_val is not None and np.isfinite(metric_val):
-                ext_param_val = ext_param_vec[ext_idx]
-                # Scale x-axis by internal parameter value
-                scaled_x = ext_param_val * int_param_val
-                
-                if int_param_val not in data_by_int_param:
-                    data_by_int_param[int_param_val] = {
-                        'ext_param': [],
-                        'scaled_x': [],
-                        'metric': []
-                    }
-                
-                data_by_int_param[int_param_val]['ext_param'].append(ext_param_val)
-                data_by_int_param[int_param_val]['scaled_x'].append(scaled_x)
-                data_by_int_param[int_param_val]['metric'].append(metric_val)
-    
-    # Create figure
-    fig = go.Figure()
-    
-    # Color palette
-    num_params = len(data_by_int_param)
-    if num_params <= 10:
-        color_palette = px.colors.qualitative.Light24[:num_params]
-    elif num_params <= 24:
-        color_palette = px.colors.qualitative.Light24
-    else:
-        color_palette = px.colors.qualitative.Light24
-    
-    # Sort by internal parameter value for consistent coloring
-    sorted_int_params = sorted(data_by_int_param.keys())
-    
-    # Format function for legend labels
-    def format_value(val):
-        if isinstance(val, (int, float)):
-            if val >= 1e3 or (val < 1e-2 and val > 0):
-                return f'{val:.1e}'
-            else:
-                return f'{val:.3g}'
-        return str(val)
-    
-    # Add traces
-    for i, int_param_val in enumerate(sorted_int_params):
+        if value is None:
+            continue
+
+        if isinstance(value, (list, np.ndarray)):
+            if len(value) == 0:
+                continue
+            metric_val = float(value[0])
+        else:
+            metric_val = float(value)
+
+        if not np.isfinite(metric_val):
+            continue
+
+        if metric == "std":
+            metric_val /= abs(int_param_val)
+        else:
+            metric_val = abs(metric_val)
+
+        # Both metrics are plotted on a logarithmic y-axis.
+        if metric_val <= 0:
+            continue
+
+        ext_param_val = float(ext_param_vec[ext_idx])
+        scaled_x = ext_param_val * int_param_val
+
+        if not np.isfinite(scaled_x):
+            continue
+        if ext_param_name in {"A", "w0", "omega"} and scaled_x <= 0:
+            continue
+
         data = data_by_int_param[int_param_val]
-        color = color_palette[i % len(color_palette)]
-        
-        label = f'{int_param_name}={format_value(int_param_val)}'
-        
-        fig.add_trace(go.Scatter(
-            x=data['scaled_x'],
-            y=data['metric'],
-            mode='markers+lines',
-            name=label,
+        data["scaled_x"].append(scaled_x)
+        data["metric"].append(metric_val)
+        data["ext_param"].append(ext_param_val)
+
+    # Map log10(parameter) to [0, 1] for line/marker colors and the colorbar.
+    log_values = np.log10(int_param_vec)
+    log_min, log_max = float(log_values.min()), float(log_values.max())
+    if log_min == log_max:
+        log_min -= 0.5
+        log_max += 0.5
+
+    colorscale = "Viridis"
+    colorbar_ticks = np.unique(log_values)
+    colorbar_ticktext = [
+        f"{value:g}" for value in int_param_vec[np.argsort(log_values)]
+    ]
+
+    fig = go.Figure()
+
+    for int_param_val in sorted(data_by_int_param):
+        data = data_by_int_param[int_param_val]
+        if not data["scaled_x"]:
+            continue
+
+        order = np.argsort(data["scaled_x"])
+        x = np.asarray(data["scaled_x"])[order]
+        y = np.asarray(data["metric"])[order]
+        ext_values = np.asarray(data["ext_param"])[order]
+
+        log_param = np.log10(int_param_val)
+        color_position = (log_param - log_min) / (log_max - log_min)
+        trace_color = px.colors.sample_colorscale(
+            colorscale, [color_position]
+        )[0]
+
+        fig.add_trace(
+            go.Scatter(
+                x=x,
+                y=y,
+                customdata=ext_values,
+                mode="lines+markers",
+                showlegend=False,
+                line=dict(color=trace_color, width=2),
+                marker=dict(
+                    size=8,
+                    color=trace_color,
+                    line=dict(color="white", width=0.8),
+                ),
+                hovertemplate=(
+                    f"<b>{int_param_name} = {int_param_val:.4g}</b><br>"
+                    f"{ext_param_name}: %{{customdata:.4e}}<br>"
+                    f"{int_param_name} × {ext_param_name}: %{{x:.4e}}<br>"
+                    f"{y_label}: %{{y:.4e}}"
+                    "<extra></extra>"
+                ),
+            )
+        )
+
+    # Colorbar-only trace; its scale matches the colors of the plotted traces.
+    fig.add_trace(
+        go.Scatter(
+            x=[None],
+            y=[None],
+            mode="markers",
+            showlegend=False,
+            hoverinfo="skip",
             marker=dict(
-                size=8,
-                color=color,
-                opacity=0.7,
-                line=dict(color='black', width=0.5)
+                color=[log_min, log_max],
+                cmin=log_min,
+                cmax=log_max,
+                colorscale=colorscale,
+                showscale=True,
+                colorbar=dict(
+                    title=r"$\tau^s$",
+                    tickmode="array",
+                    tickvals=colorbar_ticks,
+                    ticktext=colorbar_ticktext,
+                    ticks="outside",
+                    thickness=18,
+                    len=0.8,
+                    outlinewidth=0.8,
+                ),
             ),
-            line=dict(color=color, width=1.5, dash='solid'),
-            hovertemplate=(
-                f'<b>{label}</b><br>'
-                f'{ext_param_name}: %{{customdata[0]:.3e}}<br>'
-                f'Scaled x ({int_param_name}*{ext_param_name}): %{{x:.3e}}<br>'
-                f'Metric: %{{y:.3e}}<extra></extra>'
-            ),
-            customdata=[[ext_param_vec[data_by_int_param[int_param_val]['ext_param'].index(x)]] 
-                       for x in data['scaled_x']]
-        ))
-    
-    # Determine axis scaling
-    x_logscale = ext_param_name in ['A', 'w0', 'omega']
-    y_logscale = True
-    
-    # Update layout
-    if metric == 'std':
-        y_label = 'Normalized Sigma (Std. Error / Internal Parameter)'
-        title_suffix = 'Normalized Standard Error'
-    else:
-        y_label = 'Signed Relative Error'
-        title_suffix = 'Signed Relative Error'
-    
-    scaled_x_label = f'{int_param_name} × {ext_param_name}'
-    
-    fig.update_layout(
-        title=dict(
-            text=f'{title_suffix} vs {scaled_x_label}',
-            font=dict(size=16, color='black')
-        ),
-        xaxis=dict(
-            title=dict(text=scaled_x_label, font=dict(size=12)),
-            type='log' if x_logscale else 'linear',
-            gridwidth=1,
-            gridcolor='rgba(128, 128, 128, 0.2)',
-            showgrid=True
-        ),
-        yaxis=dict(
-            title=dict(text=y_label, font=dict(size=12)),
-            type='log' if y_logscale else 'linear',
-            gridwidth=1,
-            gridcolor='rgba(128, 128, 128, 0.2)',
-            showgrid=True
-        ),
-        hovermode='closest',
-        template='plotly_white',
-        width=1000,
-        height=600,
-        font=dict(size=11),
-        legend=dict(
-            x=1.02,
-            y=1,
-            xanchor='left',
-            yanchor='top',
-            bgcolor='rgba(255, 255, 255, 0.8)',
-            bordercolor='black',
-            borderwidth=1
         )
     )
-    
+
+    x_logscale = ext_param_name in {"A", "w0", "omega"}
+    int_param_latex_name = r"$\tau^s"
+    ext_param_latex_name = r"\omega_0$"
+    scaled_x_label = int_param_latex_name + r"\times" + ext_param_latex_name
+
+    fig.update_layout(
+        template="plotly_white",
+        xaxis=dict(
+            title=dict(text=scaled_x_label),
+            type="log" if x_logscale else "linear",
+            showgrid=True,
+            gridcolor="rgba(0, 0, 0, 0.12)",
+            ticks="outside",
+            showline=True,
+            linecolor="black",
+            mirror=True,
+            minor=dict(showgrid=True, gridcolor="rgba(0, 0, 0, 0.05)"),
+        ),
+        yaxis=dict(
+            title=dict(text=y_label),
+            type="log",
+            showgrid=True,
+            gridcolor="rgba(0, 0, 0, 0.12)",
+            ticks="outside",
+            showline=True,
+            linecolor="black",
+            mirror=True,
+            minor=dict(showgrid=True, gridcolor="rgba(0, 0, 0, 0.05)"),
+        ),
+        hovermode="closest",
+        width=900,
+        height=560,
+        margin=dict(l=85, r=120, t=85, b=75),
+        font=dict(family="Arial, sans-serif", size=13, color="black"),
+    )
+
     return fig
+
 
 def plot_fig_S6c(workflow_output, int_params, ext_param_name, metric='std'):
     """
@@ -4126,10 +4107,6 @@ def plot_fig_S6c(workflow_output, int_params, ext_param_name, metric='std'):
         title_suffix = 'Combined Signed Relative Error'
     
     fig.update_layout(
-        title=dict(
-            text=f'{title_suffix} vs {ext_param_name}',
-            font=dict(size=16, color='black')
-        ),
         xaxis=dict(
             title=dict(text=ext_param_name, font=dict(size=12)),
             type='log' if x_logscale else 'linear',
@@ -4679,25 +4656,23 @@ if __name__ == "__main__":
     int_params_metadata = simulation_output['int_params_metadata']
     ext_params_list = simulation_output['ext_params_list']        
 
-    # Create figure
-    fig_S5c = plot_vid_S5c(
-        model_lists=model_lists,
-        int_params_metadata=int_params_metadata,
-        ext_params_list=ext_params_list,
-        int_param_name='Beta',
-        ext_param_name='A',
-        x_label='x',
-        y_label='y',
-        colorscale='Viridis',
-        log_scale=False,
-    )
+    # # Create figure
+    # fig_S5c = plot_vid_S5c(
+    #     model_lists=model_lists,
+    #     int_params_metadata=int_params_metadata,
+    #     ext_params_list=ext_params_list,
+    #     int_param_name='Beta',
+    #     ext_param_name='A',
+    #     x_label='x',
+    #     y_label='y',
+    #     colorscale='Viridis',
+    #     log_scale=False,
+    # )
 
-    # Save and display
-    fig_S5c.write_image("Figures/filament_color_Beta_subplot_A.pdf")
-    fig_S5c.write_html("Figures/filament_color_Beta_subplot_A.html")
-    fig_S5c.show()
-
-    exit()
+    # # Save and display
+    # fig_S5c.write_image("Figures/filament_color_Beta_subplot_A.pdf")
+    # fig_S5c.write_html("Figures/filament_color_Beta_subplot_A.html")
+    # fig_S5c.show()
 
     # --------------------- #
     # B. Viscous Inferences #
@@ -4788,8 +4763,6 @@ if __name__ == "__main__":
     # fig_6_b.write_image("Figures/fig_6b.pdf")
     # fig_6_b.write_html("Figures/fig_6b.html")
     # fig_6_b.show()
-    
-    exit()
 
     # ----------- #
     # Figure S6   #
@@ -4821,26 +4794,22 @@ if __name__ == "__main__":
         n_jobs_per_pass=1,
     )
 
-    # Plot bending viscosity standard error
     fig_S6a_std = plot_fig_S6a(
         workflow_output_tau_b,
-        int_param_name='tau_b',
-        ext_param_name='w0',
-        metric='std'
+        int_param_name="tau_b",
+        ext_param_name="w0",
+        metric="std",
     )
-
     fig_S6a_std.write_image("Figures/fig_S6a_1.pdf")
     fig_S6a_std.write_html("Figures/fig_S6a_1.html")
     fig_S6a_std.show()
 
-    # Plot bending viscosity relative error
     fig_S6a_err = plot_fig_S6a(
         workflow_output_tau_b,
-        int_param_name='tau_b',
-        ext_param_name='w0',
-        metric='rel_error'
+        int_param_name="tau_b",
+        ext_param_name="w0",
+        metric="rel_error",
     )
-
     fig_S6a_err.write_image("Figures/fig_S6a_2.pdf")
     fig_S6a_err.write_html("Figures/fig_S6a_2.html")
     fig_S6a_err.show()
@@ -4901,14 +4870,14 @@ if __name__ == "__main__":
         n_jobs_per_pass=1,
     )
 
-    # Combined standard error with scaled x-axis
-    fig = plot_fig_S6c(workflow_output, int_params=['tau_b', 'tau_s'], ext_param_name='w0', metric='std')
-    fig.write_image("Figures/fig_S6c_1.pdf")
-    fig.write_html("Figures/fig_S6c_1.html")
-    fig.show()
+    # # Combined standard error with scaled x-axis
+    # fig = plot_fig_S6c(workflow_output, int_params=['tau_b', 'tau_s'], ext_param_name='w0', metric='std')
+    # fig.write_image("Figures/fig_S6c_1.pdf")
+    # fig.write_html("Figures/fig_S6c_1.html")
+    # fig.show()
 
-    # Combined relative error with scaled x-axis
-    fig = plot_fig_S6c(workflow_output, int_params=['tau_b', 'tau_s'], ext_param_name='w0', metric='rel_error')
-    fig.write_image("Figures/fig_S6c_2.pdf")
-    fig.write_html("Figures/fig_S6c_2.html")
-    fig.show()
+    # # Combined relative error with scaled x-axis
+    # fig = plot_fig_S6c(workflow_output, int_params=['tau_b', 'tau_s'], ext_param_name='w0', metric='rel_error')
+    # fig.write_image("Figures/fig_S6c_2.pdf")
+    # fig.write_html("Figures/fig_S6c_2.html")
+    # fig.show()
