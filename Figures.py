@@ -3104,7 +3104,6 @@ def plot_fig_S5(
 
     return fig_S5a, fig_S5b
 
-
 def plot_vid_S5c(
     model_lists: Dict[int, ModelList],
     int_params_metadata: List[Dict[str, Any]],
@@ -3375,7 +3374,7 @@ def plot_fig_6(
             return None
         return float(np.sqrt(a**2 + b**2))
 
-    def compute_signed_rel_error(measured_val, ground_truth_val):
+    def compute_abs_rel_error(measured_val, ground_truth_val):
         """(measured - ground_truth) / ground_truth"""
         measured = _first(measured_val)
         gt = _first(ground_truth_val)
@@ -3457,10 +3456,10 @@ def plot_fig_6(
     )
 
     # ---------------- Figure B: (tau_inf - tau_sim) / tau_sim ---------- #
-    tau_b_err_1 = [compute_signed_rel_error(r.get('tau_b_inferred'), tau_b_gt) for r in results_1]
-    tau_s_err_2 = [compute_signed_rel_error(r.get('tau_s_inferred'), tau_s_gt) for r in results_2]
-    tau_b_err_3 = [compute_signed_rel_error(r.get('tau_b_inferred'), tau_b_gt) for r in results_3]
-    tau_s_err_3 = [compute_signed_rel_error(r.get('tau_s_inferred'), tau_s_gt) for r in results_3]
+    tau_b_err_1 = [compute_abs_rel_error(r.get('tau_b_inferred'), tau_b_gt) for r in results_1]
+    tau_s_err_2 = [compute_abs_rel_error(r.get('tau_s_inferred'), tau_s_gt) for r in results_2]
+    tau_b_err_3 = [compute_abs_rel_error(r.get('tau_b_inferred'), tau_b_gt) for r in results_3]
+    tau_s_err_3 = [compute_abs_rel_error(r.get('tau_s_inferred'), tau_s_gt) for r in results_3]
     comb_err_3 = [_combine(b, s) for b, s in zip(tau_b_err_3, tau_s_err_3)]
 
     fig_b = go.Figure()
@@ -3878,7 +3877,6 @@ def plot_fig_S6b(
 
     return fig
 
-
 def plot_fig_S6c(workflow_output, int_params, ext_param_name, metric='std'):
     """
     Plot combined error metric for multiple internal parameters.
@@ -4168,19 +4166,19 @@ if __name__ == "__main__":
     int_params_metadata = simulation_output['int_params_metadata']
     ext_params_list = simulation_output['ext_params_list']
 
-    # fig_S1_a, fig_S1_b = plot_fig_S1(
-    #     model_lists, int_params_metadata, ext_params_list,
-    #     int_param_name='N', ext_param_name='A',
-    #     x_label='x', y_label='y',
-    #     colorscale='Turbo', log_scale=False
-    # )
+    fig_S1_a, fig_S1_b = plot_fig_S1(
+        model_lists, int_params_metadata, ext_params_list,
+        int_param_name='N', ext_param_name='A',
+        x_label='x', y_label='y',
+        colorscale='Turbo', log_scale=False
+    )
 
-    # fig_S1_a.write_image("Figures/fig_S1a.pdf")
-    # fig_S1_a.write_html("Figures/fig_S1a.html")
+    fig_S1_a.write_image("Figures/fig_S1a.pdf")
+    fig_S1_a.write_html("Figures/fig_S1a.html")
     # fig_S1_a.show()
 
-    # fig_S1_b.write_image("Figures/fig_S1b.pdf")
-    # fig_S1_b.write_html("Figures/fig_S1b.html")
+    fig_S1_b.write_image("Figures/fig_S1b.pdf")
+    fig_S1_b.write_html("Figures/fig_S1b.html")
     # fig_S1_b.show()
 
     # --------------------- #
@@ -4212,19 +4210,19 @@ if __name__ == "__main__":
     int_params_metadata = simulation_output['int_params_metadata']
     ext_params_list = simulation_output['ext_params_list']
 
-    # fig_1_a, fig_1_b = plot_fig_1(
-    #     model_lists, int_params_metadata, ext_params_list,
-    #     int_param_name='Beta', ext_param_name='A',
-    #     x_label='x', y_label='y',
-    #     colorscale='RdYlBu_r',
-    # )
+    fig_1_a, fig_1_b = plot_fig_1(
+        model_lists, int_params_metadata, ext_params_list,
+        int_param_name='Beta', ext_param_name='A',
+        x_label='x', y_label='y',
+        colorscale='RdYlBu_r',
+    )
 
-    # fig_1_a.write_image("Figures/fig_1a.pdf")
-    # fig_1_a.write_html("Figures/fig_1a.html")
+    fig_1_a.write_image("Figures/fig_1a.pdf")
+    fig_1_a.write_html("Figures/fig_1a.html")
     # fig_1_a.show()
 
-    # fig_1_b.write_image("Figures/fig_1b.pdf")
-    # fig_1_b.write_html("Figures/fig_1b.html")
+    fig_1_b.write_image("Figures/fig_1b.pdf")
+    fig_1_b.write_html("Figures/fig_1b.html")
     # fig_1_b.show()
 
     # ------------------------------------------ #
@@ -4310,19 +4308,19 @@ if __name__ == "__main__":
     ext_params_list = simulation_output['ext_params_list']
     sim_params_list = simulation_output['sim_params_list']
 
-    # fig_2_a, fig_2_b = plot_fig_2(
-    #     model_lists, int_params_metadata, ext_params_list, sim_params_list,
-    #     int_param_name='tau_b', ext_param_name='A',
-    #     x_label='time', y_label='y / y_max',
-    #     colorscale='Viridis',
-    # )
+    fig_2_a, fig_2_b = plot_fig_2(
+        model_lists, int_params_metadata, ext_params_list, sim_params_list,
+        int_param_name='tau_b', ext_param_name='A',
+        x_label='time', y_label='y / y_max',
+        colorscale='Viridis',
+    )
 
-    # fig_2_a.write_image("Figures/fig_2a.pdf")
-    # fig_2_a.write_html("Figures/fig_2a.html")
+    fig_2_a.write_image("Figures/fig_2a.pdf")
+    fig_2_a.write_html("Figures/fig_2a.html")
     # fig_2_a.show()
 
-    # fig_2_b.write_image("Figures/fig_2b.pdf")
-    # fig_2_b.write_html("Figures/fig_2a.html")
+    fig_2_b.write_image("Figures/fig_2b.pdf")
+    fig_2_b.write_html("Figures/fig_2a.html")
     # fig_2_b.show()
 
     # ------------------------------------------------- #
@@ -4354,18 +4352,18 @@ if __name__ == "__main__":
     ext_params_list = simulation_output['ext_params_list']
     sim_params_list = simulation_output['sim_params_list']
 
-    # fig_3_a, fig_3_b = plot_fig_3(
-    #     model_lists, int_params_metadata, ext_params_list, sim_params_list,
-    #     int_param_name='tau_b', 
-    #     ext_param_name='w0',
-    # )
+    fig_3_a, fig_3_b = plot_fig_3(
+        model_lists, int_params_metadata, ext_params_list, sim_params_list,
+        int_param_name='tau_b', 
+        ext_param_name='w0',
+    )
 
-    # fig_3_a.write_image("Figures/fig_3a.pdf")
-    # fig_3_a.write_html("Figures/fig_3a.html")
+    fig_3_a.write_image("Figures/fig_3a.pdf")
+    fig_3_a.write_html("Figures/fig_3a.html")
     # fig_3_a.show()
 
-    # fig_3_b.write_image("Figures/fig_3b.pdf")
-    # fig_3_b.write_html("Figures/fig_3b.html")
+    fig_3_b.write_image("Figures/fig_3b.pdf")
+    fig_3_b.write_html("Figures/fig_3b.html")
     # fig_3_b.show()    
 
     # ----------------------------------------- #
@@ -4450,18 +4448,18 @@ if __name__ == "__main__":
         checkpoint_str=checkpoint_str,
         )
 
-    # fig_5_a, fig_5_b = plot_fig_5(
-    #     workflow_output_bending, 
-    #     workflow_output_shear, 
-    #     workflow_output_bending_shear
-    #     )
+    fig_5_a, fig_5_b = plot_fig_5(
+        workflow_output_bending, 
+        workflow_output_shear, 
+        workflow_output_bending_shear
+        )
 
-    # fig_5_a.write_image("Figures/fig_5a.pdf")
-    # fig_5_a.write_html("Figures/fig_5a.html")
+    fig_5_a.write_image("Figures/fig_5a.pdf")
+    fig_5_a.write_html("Figures/fig_5a.html")
     # fig_5_a.show()
 
-    # fig_5_b.write_image("Figures/fig_5b.pdf")
-    # fig_5_b.write_html("Figures/fig_5b.html")
+    fig_5_b.write_image("Figures/fig_5b.pdf")
+    fig_5_b.write_html("Figures/fig_5b.html")
     # fig_5_b.show()
 
     # ------------------------------------------------ #
@@ -4495,18 +4493,18 @@ if __name__ == "__main__":
     reference_index = np.argmin(np.abs(Sp4_vec - Sp4_star))
     reference_model_list = model_lists[reference_index]
 
-    # fig_S4a, _ = plot_fig_S4(
-    #     model_lists=model_lists,
-    #     int_params_metadata=int_params_metadata,
-    #     ext_params_list=ext_params_list,
-    #     reference_model_list=reference_model_list,
-    #     int_param_name='Sp4',
-    #     ext_param_name='A',
-    #     distance_fn=rel_mse,
-    # )
+    fig_S4a, _ = plot_fig_S4(
+        model_lists=model_lists,
+        int_params_metadata=int_params_metadata,
+        ext_params_list=ext_params_list,
+        reference_model_list=reference_model_list,
+        int_param_name='Sp4',
+        ext_param_name='A',
+        distance_fn=rel_mse,
+    )
 
-    # fig_S4a.write_image("Figures/fig_S4a.pdf")
-    # fig_S4a.write_html("Figures/fig_S4a.html")
+    fig_S4a.write_image("Figures/fig_S4a.pdf")
+    fig_S4a.write_html("Figures/fig_S4a.html")
     # fig_S4a.show()
 
     # ============================================================================
@@ -4533,18 +4531,18 @@ if __name__ == "__main__":
     int_params_metadata = simulation_output['int_params_metadata']
     ext_params_list = simulation_output['ext_params_list']
 
-    # _, fig_S4b = plot_fig_S4(
-    #     model_lists=model_lists,
-    #     int_params_metadata=int_params_metadata,
-    #     ext_params_list=ext_params_list,
-    #     reference_model_list=reference_model_list,  # Not needed for fig B
-    #     int_param_name='Sp4',
-    #     ext_param_name='A',
-    #     colorscale='Viridis',
-    # )
+    _, fig_S4b = plot_fig_S4(
+        model_lists=model_lists,
+        int_params_metadata=int_params_metadata,
+        ext_params_list=ext_params_list,
+        reference_model_list=reference_model_list,  # Not needed for fig B
+        int_param_name='Sp4',
+        ext_param_name='A',
+        colorscale='Viridis',
+    )
 
-    # fig_S4b.write_image("Figures/fig_S4b.pdf")
-    # fig_S4b.write_html("Figures/fig_S4b.html")
+    fig_S4b.write_image("Figures/fig_S4b.pdf")
+    fig_S4b.write_html("Figures/fig_S4b.html")
     # fig_S4b.show()
 
     # ---------------------------------------------- #
@@ -4578,19 +4576,19 @@ if __name__ == "__main__":
     reference_index = np.argmin(np.abs(Beta_vec - Beta_star))
     reference_model_list = model_lists[reference_index]
 
-    # fig_S5a, _ = plot_fig_S5(
-    #     model_lists=model_lists,
-    #     int_params_metadata=int_params_metadata,
-    #     ext_params_list=ext_params_list,
-    #     reference_model_list=reference_model_list,
-    #     int_param_name='Beta',
-    #     ext_param_name='A',
-    #     distance_fn=rel_mse,
-    #     colorscale='Viridis',
-    # )
+    fig_S5a, _ = plot_fig_S5(
+        model_lists=model_lists,
+        int_params_metadata=int_params_metadata,
+        ext_params_list=ext_params_list,
+        reference_model_list=reference_model_list,
+        int_param_name='Beta',
+        ext_param_name='A',
+        distance_fn=rel_mse,
+        colorscale='Viridis',
+    )
 
-    # fig_S5a.write_image("Figures/fig_S5a.pdf")
-    # fig_S5a.write_html("Figures/fig_S5a.html")
+    fig_S5a.write_image("Figures/fig_S5a.pdf")
+    fig_S5a.write_html("Figures/fig_S5a.html")
     # fig_S5a.show()
 
     # ============================================================================
@@ -4615,19 +4613,19 @@ if __name__ == "__main__":
     ext_params_list = simulation_output['ext_params_list']
     reference_model_list = model_lists[0]
 
-    # _, fig_S5b = plot_fig_S5(
-    #     model_lists=model_lists,
-    #     int_params_metadata=int_params_metadata,
-    #     ext_params_list=ext_params_list,
-    #     reference_model_list=reference_model_list,
-    #     int_param_name='Beta',
-    #     ext_param_name='A',
-    #     distance_fn=rel_mse,
-    #     colorscale='RdYlBu_r',
-    # )
+    _, fig_S5b = plot_fig_S5(
+        model_lists=model_lists,
+        int_params_metadata=int_params_metadata,
+        ext_params_list=ext_params_list,
+        reference_model_list=reference_model_list,
+        int_param_name='Beta',
+        ext_param_name='A',
+        distance_fn=rel_mse,
+        colorscale='RdYlBu_r',
+    )
 
-    # fig_S5b.write_image("Figures/fig_S5b.pdf")
-    # fig_S5b.write_html("Figures/fig_S5b.html")
+    fig_S5b.write_image("Figures/fig_S5b.pdf")
+    fig_S5b.write_html("Figures/fig_S5b.html")
     # fig_S5b.show()
 
     # =========
@@ -4656,22 +4654,22 @@ if __name__ == "__main__":
     int_params_metadata = simulation_output['int_params_metadata']
     ext_params_list = simulation_output['ext_params_list']        
 
-    # # Create figure
-    # fig_S5c = plot_vid_S5c(
-    #     model_lists=model_lists,
-    #     int_params_metadata=int_params_metadata,
-    #     ext_params_list=ext_params_list,
-    #     int_param_name='Beta',
-    #     ext_param_name='A',
-    #     x_label='x',
-    #     y_label='y',
-    #     colorscale='Viridis',
-    #     log_scale=False,
-    # )
+    # Create figure
+    fig_S5c = plot_vid_S5c(
+        model_lists=model_lists,
+        int_params_metadata=int_params_metadata,
+        ext_params_list=ext_params_list,
+        int_param_name='Beta',
+        ext_param_name='A',
+        x_label='x',
+        y_label='y',
+        colorscale='Viridis',
+        log_scale=False,
+    )
 
-    # # Save and display
-    # fig_S5c.write_image("Figures/filament_color_Beta_subplot_A.pdf")
-    # fig_S5c.write_html("Figures/filament_color_Beta_subplot_A.html")
+    # Save and display
+    fig_S5c.write_image("Figures/filament_color_Beta_subplot_A.pdf")
+    fig_S5c.write_html("Figures/filament_color_Beta_subplot_A.html")
     # fig_S5c.show()
 
     # --------------------- #
@@ -4750,18 +4748,18 @@ if __name__ == "__main__":
         n_jobs_per_pass=1,
     )
 
-    # fig_6_a, fig_6_b = plot_fig_6(
-    #     workflow_output_bending_visc,
-    #     workflow_output_shear_visc,
-    #     workflow_output_bending_shear_visc,
-    # )
+    fig_6_a, fig_6_b = plot_fig_6(
+        workflow_output_bending_visc,
+        workflow_output_shear_visc,
+        workflow_output_bending_shear_visc,
+    )
 
-    # fig_6_a.write_image("Figures/fig_6a.pdf")
-    # fig_6_a.write_html("Figures/fig_6a.html")
+    fig_6_a.write_image("Figures/fig_6a.pdf")
+    fig_6_a.write_html("Figures/fig_6a.html")
     # fig_6_a.show()
 
-    # fig_6_b.write_image("Figures/fig_6b.pdf")
-    # fig_6_b.write_html("Figures/fig_6b.html")
+    fig_6_b.write_image("Figures/fig_6b.pdf")
+    fig_6_b.write_html("Figures/fig_6b.html")
     # fig_6_b.show()
 
     # ----------- #
@@ -4802,7 +4800,7 @@ if __name__ == "__main__":
     )
     fig_S6a_std.write_image("Figures/fig_S6a_1.pdf")
     fig_S6a_std.write_html("Figures/fig_S6a_1.html")
-    fig_S6a_std.show()
+    # fig_S6a_std.show()
 
     fig_S6a_err = plot_fig_S6a(
         workflow_output_tau_b,
@@ -4812,7 +4810,7 @@ if __name__ == "__main__":
     )
     fig_S6a_err.write_image("Figures/fig_S6a_2.pdf")
     fig_S6a_err.write_html("Figures/fig_S6a_2.html")
-    fig_S6a_err.show()
+    # fig_S6a_err.show()
 
     # Shear Viscosity (Fixed Shear Elasticity)
     int_param_ranges = {'tau_s': [1e-3, 1e-2, 1e-1, 1e0, 1e1, 1e2, 1e3], 'Beta': [1.0]}
@@ -4840,13 +4838,13 @@ if __name__ == "__main__":
     fig = plot_fig_S6b(workflow_output, int_param_name='tau_s', ext_param_name='w0', metric='std')
     fig.write_image("Figures/fig_S6b_1.pdf")
     fig.write_html("Figures/fig_S6b_1.html")
-    fig.show()
+    # fig.show()
 
     # Relative error with scaled x-axis
     fig = plot_fig_S6b(workflow_output, int_param_name='tau_s', ext_param_name='w0', metric='rel_error')
     fig.write_image("Figures/fig_S6b_2.pdf")
     fig.write_html("Figures/fig_S6b_2.html")
-    fig.show()
+    # fig.show()
 
     # Bending & Shear Viscosities (Fixed Bending & Shear Elasticities)
     int_param_ranges = {'tau_b': [1e-3, 1e0, 1e3], 'tau_s': [1e-3, 1e0, 1e3], 'Beta': [1.0]}
@@ -4870,14 +4868,14 @@ if __name__ == "__main__":
         n_jobs_per_pass=1,
     )
 
-    # # Combined standard error with scaled x-axis
-    # fig = plot_fig_S6c(workflow_output, int_params=['tau_b', 'tau_s'], ext_param_name='w0', metric='std')
-    # fig.write_image("Figures/fig_S6c_1.pdf")
-    # fig.write_html("Figures/fig_S6c_1.html")
+    # Combined standard error with scaled x-axis
+    fig = plot_fig_S6c(workflow_output, int_params=['tau_b', 'tau_s'], ext_param_name='w0', metric='std')
+    fig.write_image("Figures/fig_S6c_1.pdf")
+    fig.write_html("Figures/fig_S6c_1.html")
     # fig.show()
 
-    # # Combined relative error with scaled x-axis
-    # fig = plot_fig_S6c(workflow_output, int_params=['tau_b', 'tau_s'], ext_param_name='w0', metric='rel_error')
-    # fig.write_image("Figures/fig_S6c_2.pdf")
-    # fig.write_html("Figures/fig_S6c_2.html")
+    # Combined relative error with scaled x-axis
+    fig = plot_fig_S6c(workflow_output, int_params=['tau_b', 'tau_s'], ext_param_name='w0', metric='rel_error')
+    fig.write_image("Figures/fig_S6c_2.pdf")
+    fig.write_html("Figures/fig_S6c_2.html")
     # fig.show()
